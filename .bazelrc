@@ -1,0 +1,3 @@
+build --java_language_version=21 --java_runtime_version=jbr
+build --tool_java_language_version=25 --tool_java_runtime_version=remotejdk_25
+test --test_output=errors
