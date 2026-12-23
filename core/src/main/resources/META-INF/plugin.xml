@@ -1,0 +1,51 @@
+<idea-plugin xmlns:xi="http://www.w3.org/2001/XInclude">
+  <id>io.github.taverntesting.tavern</id>
+  <name>Tavern</name>
+  <version>0.1.0</version>
+  <vendor url="https://github.com/taverntesting">taverntesting</vendor>
+  <idea-version since-build="262"/>
+
+  <description><![CDATA[
+    <p>Support for <a href="https://github.com/taverntesting/tavern">Tavern</a> API tests.</p>
+    <ul>
+      <li>Validate and complete <code>.tavern.yaml</code> files</li>
+      <li>Run and debug a test from the editor with pytest</li>
+      <li>Jump from a failed stage to its source</li>
+      <li>Go to the Python definition of <code>$ext</code> functions</li>
+    </ul>
+  ]]></description>
+
+  <dependencies>
+    <plugin id="PythonCore"/>
+    <plugin id="org.jetbrains.plugins.yaml"/>
+    <plugin id="com.intellij.modules.json"/>
+    <module name="intellij.python.community.impl" namespace="jetbrains"/>
+    <module name="intellij.python.psi" namespace="jetbrains"/>
+    <module name="intellij.python.psi.impl" namespace="jetbrains"/>
+    <module name="intellij.yaml.backend" namespace="jetbrains"/>
+    <module name="intellij.json.backend" namespace="jetbrains"/>
+  </dependencies>
+
+  <extensionPoints>
+    <extensionPoint qualifiedName="io.github.taverntesting.tavern.backend"
+                    beanClass="io.github.taverntesting.tavern.TavernBackend"
+                    dynamic="true"/>
+  </extensionPoints>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <annotator language="yaml" implementationClass="io.github.taverntesting.tavern.TavernAnnotator"/>
+    <yaml.tagRecogniser implementation="io.github.taverntesting.tavern.TavernTagRecogniser"/>
+    <runConfigurationProducer implementation="io.github.taverntesting.tavern.TavernRunConfigurationProducer"/>
+    <runLineMarkerContributor language="yaml"
+                              implementationClass="io.github.taverntesting.tavern.TavernRunLineMarkerContributor"/>
+    <consoleFilterProvider implementation="io.github.taverntesting.tavern.TavernConsoleFilterProvider"/>
+    <psi.referenceContributor language="yaml"
+                              implementation="io.github.taverntesting.tavern.TavernReferenceContributor"/>
+  </extensions>
+
+  <extensions defaultExtensionNs="JavaScript.JsonSchema">
+    <ProviderFactory implementation="io.github.taverntesting.tavern.TavernSchemaProviderFactory"/>
+  </extensions>
+
+  <xi:include href="/META-INF/tavern-http.xml"/>
+</idea-plugin>
