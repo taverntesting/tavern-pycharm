@@ -31,7 +31,7 @@ Run `pre-commit install` once. Each commit then runs the formatters and linters.
 
 The plugin bundles Tavern's schemas, currently from Tavern 4.0.3. It does not read the version installed in the user's project. A key added in a newer Tavern shows as an error until the plugin is updated, even though the test runs.
 
-Refresh the schemas and [release the plugin](RELEASING.md) with each Tavern release that changes them. This copies them from the latest release on PyPI, and needs `curl`, `unzip` and [yq](https://github.com/mikefarah/yq):
+Refresh the schemas and [release the plugin](RELEASING.md) with each Tavern release that changes them. This copies them from the latest release on PyPI:
 
 ```shell
 bazel run //:refresh_schemas
@@ -43,7 +43,7 @@ Do not edit the JSON files by hand. `TavernSchema.kt` adapts them for the IDE.
 
 In this repo:
 
-1. Copy `backends/http`, add the Tavern backend's schema to `refresh_schemas.sh`, and run it to replace the copied one.
+1. Copy `backends/http`, add the Tavern backend's schema to `refresh_schemas.py`, and run it to replace the copied one.
 2. Include its XML file from `core/src/main/resources/META-INF/plugin.xml`.
 3. Add it to `plugin` in `BUILD.bazel`, and to the test classpath in `intellij_sdk/ide_test.bzl`.
 

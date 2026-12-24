@@ -1,0 +1,12 @@
+[project]
+name = "tavern-pycharm"
+version = "0"
+requires-python = ">=3.13"
+dependencies = [
+    "packaging",
+    "pypi-simple",
+    "pyyaml",
+]
+
+[tool.uv]
+package = false
