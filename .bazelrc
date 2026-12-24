@@ -1,3 +1,20 @@
 build --java_language_version=21 --java_runtime_version=jbr
 build --tool_java_language_version=25 --tool_java_runtime_version=remotejdk_25
+build --verbose_failures
 test --test_output=errors
+
+# Fail if MODULE.bazel asks for an older version than the one Bazel picks
+common --check_direct_dependencies=error
+# Builds and tests must not depend on the network
+build --sandbox_default_allow_network=false
+
+# Used by the GitHub workflows
+common:ci --announce_rc
+common:ci --color=yes
+common:ci --curses=no
+common:ci --lockfile_mode=error
+common:ci --show_timestamps
+build:ci --keep_going
+
+# Your own settings, which git ignores
+try-import %workspace%/user.bazelrc
