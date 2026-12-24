@@ -9,7 +9,7 @@ bazel test //...                                                      # all test
 bazel test //core:TavernRunTest                                       # one class
 bazel test //core:TavernRunTest --test_filter=testQuotesTheTestName   # one method
 bazel build //:tavern                                                 # the plugin, at bazel-bin/tavern.zip
-pre-commit run --all-files                                            # format with ktlint and buildifier
+pre-commit run --all-files                                            # format with ktlint, buildifier and ruff
 ```
 
 - The first build downloads the PyCharm SDK (about 1.3 GB).
