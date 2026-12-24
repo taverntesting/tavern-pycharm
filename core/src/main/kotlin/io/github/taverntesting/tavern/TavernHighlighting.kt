@@ -30,7 +30,9 @@ class TavernTagRecogniser : YamlTagRecogniser {
   override fun isRecognizedTag(tagText: String): Boolean = tagText in TAVERN_TAGS
 }
 
-class TavernAnnotator : Annotator, DumbAware {
+class TavernAnnotator :
+  Annotator,
+  DumbAware {
   override fun annotate(element: PsiElement, holder: AnnotationHolder) {
     if (!holder.currentAnnotationSession.file.isTavernFile) return
 

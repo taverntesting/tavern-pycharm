@@ -13,6 +13,10 @@ The first build downloads the PyCharm SDK, which is about 1.3 GB.
 
 In PyCharm, open **Settings > Plugins**, choose **Install Plugin from Disk** from the gear menu, and select `bazel-bin/tavern.zip`.
 
+## Format the code
+
+Run `pre-commit install` once. Each commit then runs ktlint, which needs Java, and buildifier.
+
 ## Refresh the schemas
 
 The plugin bundles Tavern's schemas, currently from Tavern 4.0.2. It does not read the version installed in the user's project. A key added in a newer Tavern shows as an error until the plugin is updated, even though the test runs.
