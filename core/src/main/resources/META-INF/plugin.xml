@@ -13,7 +13,7 @@
       <li>Run and debug a test from the editor with pytest</li>
       <li>Jump from a failed stage to its source</li>
       <li>Go to the Python definition of <code>$ext</code> functions</li>
-      <li>Check Starlark scripts such as <code>control_flow</code> and <code>if</code></li>
+      <li>Highlight and check Starlark scripts such as <code>control_flow</code> and <code>if</code></li>
     </ul>
   ]]></description>
 
@@ -37,6 +37,11 @@
   <extensions defaultExtensionNs="com.intellij">
     <annotator language="yaml" implementationClass="io.github.taverntesting.tavern.TavernAnnotator"/>
     <externalAnnotator language="yaml" implementationClass="io.github.taverntesting.tavern.StarlarkAnnotator"/>
+    <languageInjectionContributor language="yaml"
+                                  implementationClass="io.github.taverntesting.tavern.StarlarkInjectionContributor"/>
+    <lang.inspectionSuppressor language="Python"
+                               implementationClass="io.github.taverntesting.tavern.StarlarkInspectionSuppressor"/>
+    <highlightErrorFilter implementation="io.github.taverntesting.tavern.StarlarkErrorFilter"/>
     <yaml.tagRecogniser implementation="io.github.taverntesting.tavern.TavernTagRecogniser"/>
     <runConfigurationProducer implementation="io.github.taverntesting.tavern.TavernRunConfigurationProducer"/>
     <runLineMarkerContributor language="yaml"

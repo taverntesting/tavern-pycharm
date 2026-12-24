@@ -9,6 +9,7 @@ import com.intellij.openapi.roots.ModuleRootModificationUtil
 import com.intellij.openapi.util.io.FileUtil
 import com.intellij.python.venv.sdk.flavors.VirtualEnvSdkFlavor
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
+import com.jetbrains.python.inspections.unresolvedReference.PyUnresolvedReferencesInspection
 import com.jetbrains.python.sdk.PythonSdkAdditionalData
 import com.jetbrains.python.sdk.PythonSdkType
 import com.jetbrains.python.sdk.flavors.PyFlavorAndData
@@ -142,6 +143,22 @@ class StarlarkAnnotatorTest : BasePlatformTestCase() {
     reply("not json")
     python.writeText("#!/bin/sh\ncat > /dev/null\necho 'not json'\n")
     assertEquals(emptyList<Any>(), highlight("control_flow: 2 =="))
+  }
+
+  fun testHidesPythonsOwnProblems() {
+    reply("[]")
+    myFixture.enableInspections(PyUnresolvedReferencesInspection::class.java)
+    val problems = highlight(
+      """
+      stages:
+        - name: a
+          if: "{name!r} == 'b'"
+      control_flow: |
+        load("@tavern_helpers.star", "run_stage")
+        run_stage("a")
+      """,
+    )
+    assertEquals(emptyList<Any>(), problems)
   }
 
   private fun reply(json: String) = File("${python.path}.out").writeText(json)

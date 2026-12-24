@@ -32,6 +32,8 @@ See README.md for refreshing the schemas, adding a backend, updating the SDK, an
 
 **Starlark (`StarlarkAnnotator.kt`).** Runs `python -m tavern.check_starlark` with the project's interpreter. That command lives in the Tavern repo, and `StarlarkProblem` must match its JSON output. The tests use a fake interpreter, so they do not notice if the format changes.
 
+**Starlark colours (`StarlarkInjection.kt`).** Injects Python into the scripts for its colours only. Python's own errors are hidden, because it does not know `load` or format variables such as `{name!r}`. A quoted script with escapes, or a folded one, stays plain: PyCharm reads Python strings as they are in the file and logs an internal error for `\"a\"`.
+
 **SDK and tests (`intellij_sdk/`).** `extension.bzl` downloads PyCharm, its test framework and the JetBrains Runtime. The plugin compiles against `//intellij_sdk:sdk`, which is `neverlink` to keep IDE classes out of the jar. `ide_tests` creates one target for each `*Test.kt` file and runs it in a headless PyCharm.
 
 ## Traps

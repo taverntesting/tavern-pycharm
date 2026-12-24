@@ -145,7 +145,7 @@ internal class StarlarkAnnotator :
 internal fun findScripts(file: PsiFile): List<StarlarkScript> =
   PsiTreeUtil.findChildrenOfType(file, YAMLKeyValue::class.java).filter(::holdsScript).mapNotNull(::readScript)
 
-private fun holdsScript(keyValue: YAMLKeyValue): Boolean = when (keyValue.keyText) {
+internal fun holdsScript(keyValue: YAMLKeyValue): Boolean = when (keyValue.keyText) {
   "control_flow" -> keyValue.isTopLevel
 
   in STAGE_KEYS -> {
