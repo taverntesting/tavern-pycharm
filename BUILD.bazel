@@ -2,7 +2,6 @@ load("@bazel_skylib//rules:common_settings.bzl", "string_flag")
 load("@rules_java//java:defs.bzl", "java_binary")
 load("@rules_pkg//pkg:mappings.bzl", "pkg_files")
 load("@rules_pkg//pkg:zip.bzl", "pkg_zip")
-load("@rules_python//python:py_binary.bzl", "py_binary")
 
 # The release workflow sets this from the git tag, with --//:version=1.2.3
 string_flag(
@@ -32,14 +31,4 @@ pkg_files(
 pkg_zip(
     name = "tavern",
     srcs = [":plugin_jar"],
-)
-
-py_binary(
-    name = "refresh_schemas",
-    srcs = ["refresh_schemas.py"],
-    deps = [
-        "@pip_deps//packaging",
-        "@pip_deps//pypi_simple",
-        "@pip_deps//pyyaml",
-    ],
 )

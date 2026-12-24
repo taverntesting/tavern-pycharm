@@ -1,4 +1,4 @@
-"""Run with: bazel run //:refresh_schemas"""
+"""Run with: bazel run //tavern_pycharm:refresh_schemas"""
 
 import json
 import os
@@ -41,7 +41,9 @@ def main() -> None:
         with ZipFile(wheel_path) as archive:
             for source, target in SCHEMAS.items():
                 schema = yaml.safe_load(archive.read(source))
-                outputs[target] = json.dumps(schema, indent=2, ensure_ascii=False) + "\n"
+                outputs[target] = (
+                    json.dumps(schema, indent=2, ensure_ascii=False) + "\n"
+                )
 
     outputs["README.md"], replaced = re.subn(
         r"(?<=currently from Tavern )[\d.]*\d",
@@ -49,7 +51,9 @@ def main() -> None:
         (repo / "README.md").read_text(encoding="utf-8"),
     )
     if replaced != 1:
-        raise SystemExit("README.md must say 'currently from Tavern <version>' exactly once")
+        raise SystemExit(
+            "README.md must say 'currently from Tavern <version>' exactly once"
+        )
 
     for target, text in outputs.items():
         (repo / target).write_text(text, encoding="utf-8")
