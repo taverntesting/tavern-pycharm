@@ -22,9 +22,10 @@ import org.jetbrains.yaml.psi.YAMLKeyValue
 private class TavernTarget(val target: ConfigurationTarget, val additionalArguments: String, val testName: String?)
 
 /** Runs Tavern tests with PyCharm's own pytest configuration, whose producer only accepts Python files. */
-class TavernRunConfigurationProducer : LazyRunConfigurationProducer<PyTestConfiguration>(), DumbAware {
-  override fun getConfigurationFactory(): ConfigurationFactory =
-    PythonTestConfigurationType.getInstance().pyTestFactory
+class TavernRunConfigurationProducer :
+  LazyRunConfigurationProducer<PyTestConfiguration>(),
+  DumbAware {
+  override fun getConfigurationFactory(): ConfigurationFactory = PythonTestConfigurationType.getInstance().pyTestFactory
 
   override fun setupConfigurationFromContext(
     configuration: PyTestConfiguration,
@@ -46,8 +47,11 @@ class TavernRunConfigurationProducer : LazyRunConfigurationProducer<PyTestConfig
         (ProjectFileIndex.getInstance(element.project).getContentRootForFile(file) ?: file.parent).path
     }
     // The generated name of a CUSTOM target is only "pytest"
-    if (target.testName == null) configuration.setGeneratedName()
-    else configuration.name = "pytest for ${target.testName}"
+    if (target.testName == null) {
+      configuration.setGeneratedName()
+    } else {
+      configuration.name = "pytest for ${target.testName}"
+    }
     return true
   }
 
@@ -70,7 +74,9 @@ class TavernRunConfigurationProducer : LazyRunConfigurationProducer<PyTestConfig
   }
 }
 
-class TavernRunLineMarkerContributor : RunLineMarkerContributor(), DumbAware {
+class TavernRunLineMarkerContributor :
+  RunLineMarkerContributor(),
+  DumbAware {
   override fun getInfo(element: PsiElement): Info? {
     if (element.elementType != YAMLTokenTypes.SCALAR_KEY) return null
     val keyValue = element.parent as? YAMLKeyValue ?: return null

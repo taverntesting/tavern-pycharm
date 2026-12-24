@@ -72,14 +72,15 @@ private class InlineScript(
 private class IncludedScript(key: String, text: String, private val name: String, private val range: TextRange) :
   StarlarkScript(key, text) {
 
-  override fun locate(problem: StarlarkProblem) =
-    range to "$name:${problem.line}:${problem.column}: ${problem.message}"
+  override fun locate(problem: StarlarkProblem) = range to "$name:${problem.line}:${problem.column}: ${problem.message}"
 }
 
 internal class StarlarkCheck(val python: String, val scripts: List<StarlarkScript>)
 
 /** Checks Starlark scripts with the Tavern that is installed in the project's interpreter. */
-internal class StarlarkAnnotator : ExternalAnnotator<StarlarkCheck, List<List<StarlarkProblem>>>(), DumbAware {
+internal class StarlarkAnnotator :
+  ExternalAnnotator<StarlarkCheck, List<List<StarlarkProblem>>>(),
+  DumbAware {
 
   override fun collectInformation(file: PsiFile): StarlarkCheck? {
     if (!file.isTavernFile || !TrustedProjects.isProjectTrusted(file.project)) return null
@@ -99,12 +100,10 @@ internal class StarlarkAnnotator : ExternalAnnotator<StarlarkCheck, List<List<St
         stdin.write(GSON.toJson(check.scripts.map { ScriptInput(it.key, it.text) }).toByteArray())
       }
       handler.runProcess(TIMEOUT_MS)
-    }
-    catch (e: ExecutionException) {
+    } catch (e: ExecutionException) {
       LOG.info("Could not run $command", e)
       return null
-    }
-    catch (e: java.io.IOException) {
+    } catch (e: java.io.IOException) {
       // The process ended before it read its input
       LOG.info("Could not send scripts to $command", e)
       return null
@@ -116,8 +115,7 @@ internal class StarlarkAnnotator : ExternalAnnotator<StarlarkCheck, List<List<St
     }
     return try {
       GSON.fromJson(output.stdout, Array<Array<StarlarkProblem>>::class.java)?.map { it.toList() }
-    }
-    catch (e: JsonParseException) {
+    } catch (e: JsonParseException) {
       LOG.info("Unexpected output from $command: ${output.stdout}", e)
       null
     }
@@ -149,11 +147,13 @@ internal fun findScripts(file: PsiFile): List<StarlarkScript> =
 
 private fun holdsScript(keyValue: YAMLKeyValue): Boolean = when (keyValue.keyText) {
   "control_flow" -> keyValue.isTopLevel
+
   in STAGE_KEYS -> {
     val stage = keyValue.parent.parent as? YAMLSequenceItem
     val stages = stage?.parent?.parent as? YAMLKeyValue
     stages != null && stages.isTopLevel && stages.keyText in setOf("stages", "finally")
   }
+
   else -> false
 }
 
@@ -169,6 +169,7 @@ private fun readScript(keyValue: YAMLKeyValue): StarlarkScript? {
       if (!escaper.decode(escaper.relevantTextRange, text)) return null
       InlineScript(keyValue.keyText, text.toString(), escaper, scalar.textRange.startOffset)
     }
+
     "!include" -> {
       val name = scalar.textValue
       // shortcut: only looks beside the test, read TAVERN_INCLUDE when someone keeps scripts elsewhere
@@ -176,6 +177,7 @@ private fun readScript(keyValue: YAMLKeyValue): StarlarkScript? {
       val text = included?.let { PsiManager.getInstance(scalar.project).findFile(it) }?.text ?: return null
       IncludedScript(keyValue.keyText, text, name, scalar.textRange)
     }
+
     else -> null
   }
 }

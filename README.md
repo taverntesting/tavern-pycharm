@@ -23,6 +23,10 @@ The plugin checks `control_flow`, `if`, `retry_until` and `fail_if` scripts with
 
 To see why nothing shows, run `echo '[]' | python -m tavern.check_starlark` with that interpreter. It prints `[]` if the command exists.
 
+## Format the code
+
+Run `pre-commit install` once. Each commit then runs ktlint, which needs Java, and buildifier.
+
 ## Refresh the schemas
 
 The plugin bundles Tavern's schemas, currently from Tavern 4.0.2. It does not read the version installed in the user's project. A key added in a newer Tavern shows as an error until the plugin is updated, even though the test runs.

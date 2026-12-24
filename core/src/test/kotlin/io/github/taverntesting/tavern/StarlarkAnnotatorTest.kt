@@ -43,8 +43,7 @@ class StarlarkAnnotatorTest : BasePlatformTestCase() {
   override fun tearDown() {
     try {
       ModuleRootModificationUtil.setModuleSdk(module, null)
-    }
-    finally {
+    } finally {
       super.tearDown()
     }
   }

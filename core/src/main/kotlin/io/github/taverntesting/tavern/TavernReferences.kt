@@ -50,15 +50,18 @@ internal fun findExternalFunction(scalar: YAMLScalar): ExternalFunction? {
 
 class TavernReferenceContributor : PsiReferenceContributor() {
   override fun registerReferenceProviders(registrar: PsiReferenceRegistrar) {
-    registrar.registerReferenceProvider(psiElement(YAMLScalar::class.java), object : PsiReferenceProvider() {
-      override fun getReferencesByElement(element: PsiElement, context: ProcessingContext): Array<PsiReference> {
-        val external = findExternalFunction(element as YAMLScalar) ?: return PsiReference.EMPTY_ARRAY
-        return arrayOf(
-          ExternalFunctionReference(element, external.moduleRange, external.module, null),
-          ExternalFunctionReference(element, external.functionRange, external.module, external.function),
-        )
-      }
-    })
+    registrar.registerReferenceProvider(
+      psiElement(YAMLScalar::class.java),
+      object : PsiReferenceProvider() {
+        override fun getReferencesByElement(element: PsiElement, context: ProcessingContext): Array<PsiReference> {
+          val external = findExternalFunction(element as YAMLScalar) ?: return PsiReference.EMPTY_ARRAY
+          return arrayOf(
+            ExternalFunctionReference(element, external.moduleRange, external.module, null),
+            ExternalFunctionReference(element, external.functionRange, external.module, external.function),
+          )
+        }
+      },
+    )
   }
 }
 

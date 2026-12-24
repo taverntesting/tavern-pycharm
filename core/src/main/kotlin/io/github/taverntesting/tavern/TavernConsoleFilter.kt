@@ -21,7 +21,9 @@ class TavernConsoleFilterProvider : ConsoleFilterProvider {
   override fun getDefaultFilters(project: Project): Array<Filter> = arrayOf(TavernConsoleFilter(project))
 }
 
-internal class TavernConsoleFilter(private val project: Project) : Filter, DumbAware {
+internal class TavernConsoleFilter(private val project: Project) :
+  Filter,
+  DumbAware {
   // The stage line does not name its file, so remember the one above it
   private var currentFile: VirtualFile? = null
 
@@ -48,7 +50,6 @@ internal class TavernConsoleFilter(private val project: Project) : Filter, DumbA
     return null
   }
 
-  private fun findFile(path: String): VirtualFile? =
-    LocalFileSystem.getInstance().findFileByPath(path)
-      ?: project.basePath?.let { LocalFileSystem.getInstance().findFileByPath("$it/$path") }
+  private fun findFile(path: String): VirtualFile? = LocalFileSystem.getInstance().findFileByPath(path)
+    ?: project.basePath?.let { LocalFileSystem.getInstance().findFileByPath("$it/$path") }
 }

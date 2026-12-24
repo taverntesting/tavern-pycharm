@@ -9,12 +9,13 @@ bazel test //...                                                      # all test
 bazel test //core:TavernRunTest                                       # one class
 bazel test //core:TavernRunTest --test_filter=testQuotesTheTestName   # one method
 bazel build //:tavern                                                 # the plugin, at bazel-bin/tavern.zip
+pre-commit run --all-files                                            # format with ktlint and buildifier
 ```
 
 - The first build downloads the PyCharm SDK (about 1.3 GB).
 - `bazel test //...` may not build the zip, depending on the user's own bazelrc. Build `//:tavern` explicitly before installing or checking it.
 - Failed tests log thousands of lines, including a harmless `UnsatisfiedLinkError` for JNA. Search `bazel-testlogs/<package>/<Test>/test.log` for `^[0-9]+\) test` and `AssertionFailedError`.
-- There is no linter and no CI.
+- There is no CI.
 
 See README.md for refreshing the schemas, adding a backend, updating the SDK, and what the Starlark check needs.
 

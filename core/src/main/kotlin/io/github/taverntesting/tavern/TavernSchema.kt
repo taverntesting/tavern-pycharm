@@ -15,7 +15,9 @@ import com.jetbrains.jsonSchema.extension.JsonSchemaProviderFactory
 import com.jetbrains.jsonSchema.extension.SchemaType
 import com.jetbrains.jsonSchema.impl.JsonSchemaVersion
 
-class TavernSchemaProviderFactory : JsonSchemaProviderFactory, DumbAware {
+class TavernSchemaProviderFactory :
+  JsonSchemaProviderFactory,
+  DumbAware {
   override fun getProviders(project: Project): List<JsonSchemaFileProvider> = listOf(TavernSchemaProvider())
 }
 
@@ -68,8 +70,11 @@ internal fun buildTavernSchema(core: String, backends: List<String>): String {
 private fun JsonObject.addMissing(other: JsonObject) {
   for ((key, value) in other.entrySet()) {
     val existing = get(key)
-    if (existing == null) add(key, value)
-    else if (existing is JsonObject && value is JsonObject) existing.addMissing(value)
+    if (existing == null) {
+      add(key, value)
+    } else if (existing is JsonObject && value is JsonObject) {
+      existing.addMissing(value)
+    }
   }
 }
 
@@ -92,11 +97,14 @@ private fun matchTavernValidation(node: JsonElement) {
   // "type" is an object when the schema describes a key that is itself called "type".
   val type = (node.get("type") as? JsonPrimitive)?.asString
   if (type != null && type != "string") {
-    node.add("type", JsonArray().apply {
-      add(type)
-      add("string")
-      if (type == "object") add("null")
-    })
+    node.add(
+      "type",
+      JsonArray().apply {
+        add(type)
+        add("string")
+        if (type == "object") add("null")
+      },
+    )
     node.addProperty("pattern", "^!")
   }
 
