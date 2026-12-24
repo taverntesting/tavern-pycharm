@@ -1,0 +1,25 @@
+load("@rules_java//java:defs.bzl", "java_binary")
+load("@rules_pkg//pkg:mappings.bzl", "pkg_files")
+load("@rules_pkg//pkg:zip.bzl", "pkg_zip")
+
+# Every bundled backend must also be included from core's plugin.xml
+java_binary(
+    name = "plugin",
+    create_executable = False,
+    runtime_deps = [
+        "//backends/http",
+        "//core",
+    ],
+)
+
+pkg_files(
+    name = "plugin_jar",
+    srcs = [":plugin_deploy.jar"],
+    prefix = "tavern/lib",
+    renames = {":plugin_deploy.jar": "tavern.jar"},
+)
+
+pkg_zip(
+    name = "tavern",
+    srcs = [":plugin_jar"],
+)

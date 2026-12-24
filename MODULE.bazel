@@ -1,0 +1,51 @@
+module(name = "tavern_pycharm")
+
+bazel_dep(name = "platforms", version = "1.1.0")
+bazel_dep(name = "rules_java", version = "9.9.0")
+bazel_dep(name = "rules_kotlin", version = "2.5.0")
+bazel_dep(name = "rules_pkg", version = "1.4.0")
+
+intellij = use_extension("//intellij_sdk:extension.bzl", "intellij")
+intellij.pycharm(
+    sha256 = "3cc46b95afa0ef03475a7326db35000044ffa748018cea36867b51bc36c3b922",
+    test_jars = {
+        "java:java-rt": "6eee5bdfdaf4a09aff0fbab5249b8395b87fa8806adeb96744d8e5f81b1b8cb9",
+        "platform:test-framework": "9fba2e627ca532d2d1b37930493e6012c02e24f85ab51baae5584f10027becc5",
+        "platform:test-framework-common": "86678b858cddad792791f1f80d6308b07e342b9ee3cd584d298a545d100e5787",
+        "platform:test-framework-core": "2680da5da14830adf79fece75a66881e5e3e62ae414cd70b2f84b8a81e73dbcc",
+        "platform:test-framework-team-city": "843d506d66e3624ab79483bfd5307de8f19417451f12dd3759c34e160b9d05f7",
+    },
+    version = "2026.2.7",
+)
+intellij.jbr(
+    major = "25.0.3",
+    minor = "b508.4",
+    sha256 = {
+        "linux-x64": "b41b8f9451ca76b0bb32270266f8f0e7437bf97a9737be84d46bd0cdfa01b3dd",
+        "osx-aarch64": "5eec8b014c9e0503ab4b9c60f7890f136752fe765375042a189dd81c297ee7ee",
+        "windows-x64": "b5d07556d36fa84239e35b5458ce31e7f6e2b8088d6423ddbf29c19ebd8812b4",
+    },
+)
+use_repo(intellij, "jbr", "pycharm")
+
+register_toolchains("//intellij_sdk:all")
+
+http_jar = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_jar")
+
+http_jar(
+    name = "junit",
+    sha256 = "8e495b634469d64fb8acfa3495a065cbacc8a0fff55ce1e31007be4c16dc57d3",
+    url = "https://repo1.maven.org/maven2/junit/junit/4.13.2/junit-4.13.2.jar",
+)
+
+http_jar(
+    name = "hamcrest_core",
+    sha256 = "66fdef91e9739348df7a096aa384a5685f4e875584cce89386a7a47251c4d8e9",
+    url = "https://repo1.maven.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar",
+)
+
+http_jar(
+    name = "opentest4j",
+    sha256 = "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b",
+    url = "https://repo1.maven.org/maven2/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar",
+)

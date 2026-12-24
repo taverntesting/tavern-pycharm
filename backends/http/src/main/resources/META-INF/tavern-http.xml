@@ -1,0 +1,5 @@
+<idea-plugin>
+  <extensions defaultExtensionNs="io.github.taverntesting.tavern">
+    <backend schema="tavern/http.schema.json"/>
+  </extensions>
+</idea-plugin>

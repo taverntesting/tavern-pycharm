@@ -1,0 +1,37 @@
+load("@rules_java//java:defs.bzl", "java_import")
+
+package(default_visibility = ["//visibility:public"])
+
+java_import(
+    name = "sdk",
+    jars = glob(
+        [
+            "lib/*.jar",
+            "lib/modules/*.jar",
+        ] + [
+            "plugins/%s/lib/%s*.jar" % (plugin, folder)
+            for folder in [
+                "",
+                "modules/",
+            ]
+            for plugin in [
+                "json",
+                "moduleSet-plugin-*",
+                "platform-*-plugin",
+                "python-ce",
+                "toml",
+                "yaml",
+                # The platform is split across these as well
+                "jcef-plugin",
+                "libraries-misc-plugin",
+            ]
+        ],
+        allow_empty = True,
+    ),
+)
+
+java_import(
+    name = "test_framework",
+    testonly = True,
+    jars = glob(["test-framework/*.jar"]),
+)
