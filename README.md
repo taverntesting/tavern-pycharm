@@ -13,6 +13,16 @@ The first build downloads the PyCharm SDK, which is about 1.3 GB.
 
 In PyCharm, open **Settings > Plugins**, choose **Install Plugin from Disk** from the gear menu, and select `bazel-bin/tavern.zip`.
 
+## Check Starlark scripts
+
+The plugin checks `control_flow`, `if`, `retry_until` and `fail_if` scripts with the Tavern installed in the project's interpreter. It shows nothing unless all of these are true:
+
+- That Tavern has the `tavern.check_starlark` command, added in [taverntesting/tavern#1192](https://github.com/taverntesting/tavern/pull/1192).
+- It is installed with the `scriptable` extra: `pip install 'tavern[scriptable]'`.
+- The interpreter is local, not Docker or SSH, and the project is trusted.
+
+To see why nothing shows, run `echo '[]' | python -m tavern.check_starlark` with that interpreter. It prints `[]` if the command exists.
+
 ## Format the code
 
 Run `pre-commit install` once. Each commit then runs the formatters and linters. ktlint needs Java. CI runs the same hooks.
