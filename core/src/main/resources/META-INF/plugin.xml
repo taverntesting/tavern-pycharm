@@ -1,7 +1,8 @@
 <idea-plugin xmlns:xi="http://www.w3.org/2001/XInclude">
   <id>io.github.taverntesting.tavern</id>
   <name>Tavern</name>
-  <version>0.1.0</version>
+  <!-- Bazel replaces this with the value of the //:version flag -->
+  <version>0.0.0-dev</version>
   <vendor url="https://github.com/taverntesting">taverntesting</vendor>
   <idea-version since-build="262"/>
 
