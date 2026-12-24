@@ -38,7 +38,7 @@ The plugin bundles Tavern's schemas, currently from Tavern 4.0.3. It does not re
 Refresh the schemas and [release the plugin](RELEASING.md) with each Tavern release that changes them. This copies them from the latest release on PyPI:
 
 ```shell
-bazel run //:refresh_schemas
+bazel run //tavern_pycharm:refresh_schemas
 ```
 
 Do not edit the JSON files by hand. `TavernSchema.kt` adapts them for the IDE.
@@ -47,7 +47,7 @@ Do not edit the JSON files by hand. `TavernSchema.kt` adapts them for the IDE.
 
 In this repo:
 
-1. Copy `backends/http`, add the Tavern backend's schema to `refresh_schemas.py`, and run it to replace the copied one.
+1. Copy `backends/http`, add the Tavern backend's schema to `tavern_pycharm/refresh_schemas.py`, and run it to replace the copied one.
 2. Include its XML file from `core/src/main/resources/META-INF/plugin.xml`.
 3. Add it to `plugin` in `BUILD.bazel`, and to the test classpath in `intellij_sdk/ide_test.bzl`.
 
