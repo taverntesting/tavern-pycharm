@@ -16,7 +16,7 @@ pre-commit run --all-files                                            # format w
 - `bazel test //...` may not build the zip, depending on the user's own bazelrc. Build `//:tavern` explicitly before installing or checking it.
 - Failed tests log thousands of lines, including a harmless `UnsatisfiedLinkError` for JNA. Search `bazel-testlogs/<package>/<Test>/test.log` for `^[0-9]+\) test` and `AssertionFailedError`.
 
-See README.md for refreshing the schemas, adding a backend, updating the SDK, and what the Starlark check needs.
+See CONTRIBUTING.md for refreshing the schemas, adding a backend and updating the SDK, and README.md for what the Starlark check needs.
 
 ## Architecture
 
