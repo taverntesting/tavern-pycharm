@@ -2,6 +2,10 @@
 
 Editor support for [Tavern](https://github.com/taverntesting/tavern) tests in PyCharm 2026.2 and later.
 
+![A Tavern test in PyCharm, with a run icon next to the test name and highlighted format variables](docs/images/editor.png)
+
+![A control_flow Starlark script in a Tavern test, highlighted as code](docs/images/starlark.png)
+
 ## Build and install
 
 ```shell
