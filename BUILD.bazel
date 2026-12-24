@@ -40,6 +40,7 @@ py_binary(
         "__init__.py",
         "refresh_schemas.py",
     ],
+    legacy_create_init = 0,
     deps = [
         "@pip_deps//packaging",
         "@pip_deps//pypi_simple",
