@@ -1,0 +1,3 @@
+# Clones get small pointer files. To download the images: git lfs pull --include='docs/images/**' --exclude=''
+[lfs]
+	fetchexclude = docs/images/**
