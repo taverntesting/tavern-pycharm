@@ -36,7 +36,10 @@ pkg_zip(
 
 py_binary(
     name = "refresh_schemas",
-    srcs = ["refresh_schemas.py"],
+    srcs = [
+        "__init__.py",
+        "refresh_schemas.py",
+    ],
     deps = [
         "@pip_deps//packaging",
         "@pip_deps//pypi_simple",
