@@ -1,0 +1,15 @@
+load("@rules_java//java:defs.bzl", "java_library")
+load("//intellij_sdk:ide_test.bzl", "ide_tests")
+
+java_library(
+    name = "http",
+    resource_strip_prefix = "backends/http/src/main/resources",
+    resources = glob(["src/main/resources/**"]),
+    visibility = ["//visibility:public"],
+)
+
+ide_tests(
+    name = "tests",
+    srcs = glob(["src/test/kotlin/**/*.kt"]),
+    package = "io.github.taverntesting.tavern.http",
+)

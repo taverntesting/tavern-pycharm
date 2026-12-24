@@ -1,0 +1,69 @@
+load("@rules_java//java:defs.bzl", "java_library")
+load("@rules_kotlin//kotlin:core.bzl", "define_kt_toolchain", "kt_kotlinc_options")
+load("@rules_kotlin//kotlin:jvm.bzl", "kt_jvm_library")
+
+package(default_visibility = ["//visibility:public"])
+
+# The IDE provides these classes, so they must not end up in the plugin jar
+java_library(
+    name = "sdk",
+    neverlink = True,
+    exports = ["@pycharm//:sdk"],
+)
+
+java_library(
+    name = "sdk_for_tests",
+    testonly = True,
+    exports = [
+        "@hamcrest_core//jar",
+        "@junit//jar",
+        "@opentest4j//jar",
+        "@pycharm//:sdk",
+        "@pycharm//:test_framework",
+    ],
+)
+
+kt_jvm_library(
+    name = "test_runner",
+    testonly = True,
+    srcs = ["IdeTestRunner.kt"],
+    deps = [
+        ":sdk_for_tests",
+        "@bazel_tools//tools/jdk:TestRunner",
+    ],
+)
+
+# The plugin uses the IDE's own standard library, so api_version must not be newer than the one in the
+# oldest supported IDE: https://plugins.jetbrains.com/docs/intellij/using-kotlin.html#kotlin-standard-library
+kt_kotlinc_options(
+    name = "kotlinc_options",
+    include_stdlibs = "none",
+    jvm_target = "21",
+)
+
+define_kt_toolchain(
+    name = "kotlin_toolchain",
+    api_version = "2.4",
+    jvm_runtime = [],
+    jvm_target = "21",
+    kotlinc_options = ":kotlinc_options",
+    language_version = "2.4",
+)
+
+config_setting(
+    name = "use_jbr",
+    values = {"java_runtime_version": "jbr"},
+)
+
+[
+    toolchain(
+        name = "jbr_" + kind,
+        target_settings = [":use_jbr"],
+        toolchain = "@jbr//:runtime",
+        toolchain_type = "@bazel_tools//tools/jdk:%s_toolchain_type" % kind,
+    )
+    for kind in [
+        "runtime",
+        "bootstrap_runtime",
+    ]
+]

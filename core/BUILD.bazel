@@ -1,0 +1,18 @@
+load("@rules_kotlin//kotlin:jvm.bzl", "kt_jvm_library")
+load("//intellij_sdk:ide_test.bzl", "ide_tests")
+
+kt_jvm_library(
+    name = "core",
+    srcs = glob(["src/main/kotlin/**/*.kt"]),
+    resource_strip_prefix = "core/src/main/resources",
+    resources = glob(["src/main/resources/**"]),
+    visibility = ["//visibility:public"],
+    deps = ["//intellij_sdk:sdk"],
+)
+
+ide_tests(
+    name = "tests",
+    srcs = glob(["src/test/kotlin/**/*.kt"]),
+    associates = [":core"],
+    package = "io.github.taverntesting.tavern",
+)
