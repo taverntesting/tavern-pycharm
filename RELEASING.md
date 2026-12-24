@@ -16,7 +16,7 @@ While the version is `0.x`, a minor release may also contain breaking changes.
 
 ## Before the release
 
-1. If the schemas changed, refresh them (see the [README](README.md#refresh-the-schemas)).
+1. If the schemas changed, refresh them (see [CONTRIBUTING.md](CONTRIBUTING.md#refresh-the-schemas)).
 2. Check that CI passes on `main`.
 3. Run `bazel build //:tavern`, then run JetBrains' [Plugin Verifier](https://github.com/JetBrains/intellij-plugin-verifier) on `bazel-bin/tavern.zip` with the oldest and newest supported PyCharm. The tests do not notice a dependency that is missing from `plugin.xml`.
 4. Install the zip in PyCharm. Run a passing and a failing test, and follow the link in the failure.

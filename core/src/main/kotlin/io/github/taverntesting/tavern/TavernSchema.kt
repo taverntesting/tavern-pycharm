@@ -23,7 +23,7 @@ class TavernSchemaProviderFactory :
 
 private class TavernSchemaProvider : JsonSchemaFileProvider {
   // TODO: read the schema from the project's installed Tavern. The bundled copy reports keys from newer
-  //  versions as errors and accepts keys that older versions lack. See "Refresh the schemas" in README.md.
+  //  versions as errors and accepts keys that older versions lack. See "Supported Tavern version" in README.md.
   // shortcut: built once per project, rebuild on extension point changes if backends must load without a restart
   private val schema by lazy {
     val core = readResource(TavernBackend::class.java.classLoader, "tavern/core.schema.json")
