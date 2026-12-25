@@ -13,7 +13,7 @@ import org.jetbrains.yaml.YAMLTokenTypes
 import org.jetbrains.yaml.psi.YAMLScalar
 import org.jetbrains.yaml.psi.YamlTagRecogniser
 
-// From tavern/_core/loader.py
+// From tavern/_core/loader.py. Keep in step with yaml.customTags in vscode/package.json.
 private val TAVERN_TAGS = setOf(
   "!include", "!include_raw", "!uuid",
   "!anything", "!anynumber", "!anyint", "!anyfloat", "!anystr", "!anybool", "!anylist", "!anydict",

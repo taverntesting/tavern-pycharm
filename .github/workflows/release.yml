@@ -25,13 +25,15 @@ jobs:
       - name: Run tests
         run: bazel test --config=ci "--//:version=$GITHUB_REF_NAME" //...
 
-      - name: Build the plugin
-        run: bazel build --config=ci "--//:version=$GITHUB_REF_NAME" //:tavern
+      - name: Build the plugins
+        run: bazel build --config=ci "--//:version=$GITHUB_REF_NAME" //:tavern //vscode:tavern_vsix
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: plugin
-          path: bazel-bin/tavern.zip
+          name: plugins
+          path: |
+            bazel-bin/tavern.zip
+            bazel-bin/vscode/tavern.vsix
           if-no-files-found: error
 
   publish:
@@ -39,14 +41,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      contents: write # attach the plugin to the release
+      contents: write # attach the plugins to the release
 
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: plugin
+          name: plugins
 
-      - name: Attach the plugin to the release
+      - name: Attach the plugins to the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$GITHUB_REF_NAME" tavern.zip --repo "$GITHUB_REPOSITORY"
+        run: gh release upload "$GITHUB_REF_NAME" tavern.zip vscode/tavern.vsix --repo "$GITHUB_REPOSITORY"

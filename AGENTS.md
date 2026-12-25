@@ -1,6 +1,6 @@
 This file provides guidance to AI coding tools when working with code in this repository.
 
-A PyCharm plugin (Kotlin, built with Bazel) for [Tavern](https://github.com/taverntesting/tavern) API tests, which are `*.tavern.yaml` files run by pytest. It supports 2026.2 and later. Only HTTP has a backend module so far.
+A PyCharm plugin (Kotlin) and a VS Code extension, both built with Bazel, for [Tavern](https://github.com/taverntesting/tavern) API tests, which are `*.tavern.yaml` files run by pytest. They support PyCharm 2026.2 and VS Code 1.91, and later. Only HTTP has a backend module so far.
 
 ## Commands
 
@@ -9,6 +9,7 @@ bazel test //...                                                      # all test
 bazel test //core:TavernRunTest                                       # one class
 bazel test //core:TavernRunTest --test_filter=testQuotesTheTestName   # one method
 bazel build //:tavern                                                 # the plugin, at bazel-bin/tavern.zip
+bazel build //vscode:tavern_vsix                                      # the extension, at bazel-bin/vscode/tavern.vsix
 pre-commit run --all-files                                            # format with ktlint, buildifier and ruff
 ```
 
@@ -22,7 +23,9 @@ See CONTRIBUTING.md for refreshing the schemas, adding a backend and updating th
 
 `core/` holds all the Kotlin and `plugin.xml`. `backends/<name>/` holds a backend's schema and an XML file that registers it, which core's `plugin.xml` pulls in with `xi:include`. `//:plugin` merges them into one jar. Other people's plugins can register a schema through the same extension point, `io.github.taverntesting.tavern.backend`.
 
-**Schema (`TavernSchema.kt`).** The JSON files are unedited copies of Tavern's schemas. `buildTavernSchema` merges them when the plugin runs, then changes them to match how Tavern really validates: `oneOf` becomes `anyOf`, every non-string type also accepts `^!` strings (the IDE sees `!anyint` as a string), and keys of backends without a module are allowed. `stages` items use `if`/`then`/`else` on `type: ref`, because otherwise one typo also marks every valid key in the stage.
+**VS Code (`vscode/`).** Has no code of its own: `package.json` configures the Red Hat YAML and Microsoft Python extensions. The Python extension finds and runs the tests, because its pytest collector accepts any `pytest.Item`. The build runs `buildTavernSchema` on the JVM to write the schema. It passes a different pattern for tagged values, because VS Code's YAML server removes the tag. The grammars cannot filter by file name, so they only match inside top-level `stages`, `finally` and `control_flow`.
+
+**Schema (`BuildTavernSchema.kt`).** The JSON files are unedited copies of Tavern's schemas. `buildTavernSchema` merges them when the plugin runs, then changes them to match how Tavern really validates: `oneOf` becomes `anyOf`, every non-string type also accepts `^!` strings (the IDE sees `!anyint` as a string), and keys of backends without a module are allowed. `stages` items use `if`/`then`/`else` on `type: ref`, because otherwise one typo also marks every valid key in the stage.
 
 **Running tests (`TavernRun.kt`).** The producer fills in PyCharm's own `PyTestConfiguration` rather than defining a new type, so debugging and "rerun failed tests" come for free. One test is a `CUSTOM` target with `path::name` in `additionalArguments`; a whole file is a `PATH` target.
 

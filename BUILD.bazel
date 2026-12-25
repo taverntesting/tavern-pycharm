@@ -8,10 +8,21 @@ string_flag(
     name = "version",
     build_setting_default = "0.0.0-dev",
     make_variable = "PLUGIN_VERSION",
-    visibility = ["//core:__pkg__"],
+    visibility = [
+        "//core:__pkg__",
+        "//vscode:__pkg__",
+    ],
 )
 
-# Every bundled backend must also be included from core's plugin.xml
+exports_files(
+    [
+        "LICENSE",
+        "README.md",
+    ],
+    visibility = ["//vscode:__pkg__"],
+)
+
+# Every bundled backend must also be included from core's plugin.xml, and listed in vscode/BUILD.bazel
 java_binary(
     name = "plugin",
     create_executable = False,

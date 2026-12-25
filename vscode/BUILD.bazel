@@ -1,0 +1,71 @@
+load("@aspect_rules_js//js:defs.bzl", "js_test")
+load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
+load("@npm//:defs.bzl", "npm_link_all_packages")
+load("@npm//vscode:@vscode/vsce/package_json.bzl", vsce = "bin")
+
+npm_link_all_packages(name = "node_modules")
+
+_CORE_SCHEMA = "//core:src/main/resources/tavern/core.schema.json"
+
+# Every bundled backend
+_BACKEND_SCHEMAS = ["//backends/http:src/main/resources/tavern/http.schema.json"]
+
+genrule(
+    name = "schema",
+    srcs = [_CORE_SCHEMA] + _BACKEND_SCHEMAS,
+    outs = ["tavern.schema.json"],
+    cmd = "$(execpath //core:build_vscode_schema) $@ $(execpath %s) %s" % (
+        _CORE_SCHEMA,
+        " ".join(["$(execpath %s)" % schema for schema in _BACKEND_SCHEMAS]),
+    ),
+    tools = ["//core:build_vscode_schema"],
+)
+
+copy_file(
+    name = "readme",
+    src = "//:README.md",
+    out = "README.md",
+)
+
+copy_file(
+    name = "license",
+    src = "//:LICENSE",
+    out = "LICENSE",
+)
+
+_EXTENSION_FILES = [
+    "package.json",
+    ":schema",
+] + glob(["syntaxes/*.json"])
+
+vsce.vsce(
+    name = "tavern_vsix",
+    srcs = _EXTENSION_FILES + [
+        ":license",
+        ":readme",
+    ],
+    outs = ["tavern.vsix"],
+    args = [
+        "package",
+        "$(PLUGIN_VERSION)",
+        "--no-dependencies",
+        "--no-git-tag-version",
+        "--no-update-package-json",
+        "--out=tavern.vsix",
+    ],
+    chdir = package_name(),
+    toolchains = ["//:version"],
+)
+
+[
+    js_test(
+        name = name + "_test",
+        size = "small",
+        data = _EXTENSION_FILES + [":node_modules"],
+        entry_point = "test/%s.test.js" % name,
+    )
+    for name in [
+        "grammar",
+        "schema",
+    ]
+]
