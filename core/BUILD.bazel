@@ -1,4 +1,4 @@
-load("@rules_java//java:defs.bzl", "java_library")
+load("@rules_java//java:defs.bzl", "java_binary", "java_library")
 load("@rules_kotlin//kotlin:jvm.bzl", "kt_jvm_library")
 load("//intellij_sdk:ide_test.bzl", "ide_tests")
 
@@ -33,6 +33,29 @@ java_library(
     name = "plugin_xml",
     resource_strip_prefix = "core/versioned",
     resources = [":versioned_plugin_xml"],
+)
+
+exports_files(
+    ["src/main/resources/tavern/core.schema.json"],
+    visibility = ["//vscode:__pkg__"],
+)
+
+# Compiles the shared file again, because //core depends on classes that only exist inside the IDE
+kt_jvm_library(
+    name = "build_vscode_schema_lib",
+    srcs = [
+        "src/main/kotlin/io/github/taverntesting/tavern/BuildTavernSchema.kt",
+        "src/tool/kotlin/io/github/taverntesting/tavern/BuildVscodeSchema.kt",
+    ],
+    # For gson and the Kotlin standard library
+    deps = ["@pycharm//:sdk"],
+)
+
+java_binary(
+    name = "build_vscode_schema",
+    main_class = "io.github.taverntesting.tavern.BuildVscodeSchemaKt",
+    visibility = ["//vscode:__pkg__"],
+    runtime_deps = [":build_vscode_schema_lib"],
 )
 
 ide_tests(

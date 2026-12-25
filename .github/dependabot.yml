@@ -43,6 +43,20 @@ updates:
         patterns:
           - "*"
 
+  - package-ecosystem: npm
+    directory: /vscode
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      npm:
+        patterns:
+          - "*"
+
   - package-ecosystem: pre-commit
     directory: /
     schedule:

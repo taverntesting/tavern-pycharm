@@ -1,3 +1,4 @@
 /bazel-*
 /.idea/
 /user.bazelrc
+node_modules/

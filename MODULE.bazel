@@ -1,5 +1,6 @@
 module(name = "tavern_pycharm")
 
+bazel_dep(name = "aspect_rules_js", version = "3.6.1")
 bazel_dep(name = "bazel_skylib", version = "1.9.2")
 bazel_dep(name = "platforms", version = "1.1.0")
 bazel_dep(name = "rules_java", version = "10.0.0")
@@ -17,6 +18,14 @@ pip.parse(
     uv_lock = "//:uv.lock",
 )
 use_repo(pip, "pip_deps")
+
+npm = use_extension("@aspect_rules_js//npm:extensions.bzl", "npm")
+npm.npm_translate_lock(
+    name = "npm",
+    pnpm_lock = "//vscode:pnpm-lock.yaml",
+    verify_node_modules_ignored = "//:.bazelignore",
+)
+use_repo(npm, "npm")
 
 intellij = use_extension("//intellij_sdk:extension.bzl", "intellij")
 intellij.pycharm(

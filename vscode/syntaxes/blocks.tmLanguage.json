@@ -1,0 +1,28 @@
+{
+  "scopeName": "tavern.blocks.injection",
+  "injectionSelector": "L:source.yaml -meta.tavern",
+  "patterns": [
+    {
+      "name": "meta.tavern.stages.yaml",
+      "begin": "^(stages|finally)\\s*(:)(?=\\s*(#.*)?$)",
+      "beginCaptures": {
+        "1": { "name": "entity.name.tag.yaml" },
+        "2": { "name": "punctuation.separator.key-value.mapping.yaml" }
+      },
+      "while": "^(?=\\s|-(?!--)|#|$)",
+      "patterns": [{ "include": "source.yaml" }]
+    },
+    {
+      "name": "meta.tavern.script.yaml",
+      "begin": "^(control_flow)\\s*(:)\\s*([|>][-+0-9]*)\\s*$",
+      "beginCaptures": {
+        "1": { "name": "entity.name.tag.yaml" },
+        "2": { "name": "punctuation.separator.key-value.mapping.yaml" },
+        "3": { "name": "keyword.control.flow.block-scalar.yaml" }
+      },
+      "while": "^(?=\\s+\\S|\\s*$)",
+      "contentName": "meta.embedded.block.python",
+      "patterns": [{ "include": "source.python" }]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# rules_js needs this list. No package here has to run an install script.
+onlyBuiltDependencies: []
+
+# It imports this package without declaring it
+packageExtensions:
+  yaml-language-server:
+    dependencies:
+      vscode-languageserver-protocol: "*"

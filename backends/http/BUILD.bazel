@@ -8,6 +8,11 @@ java_library(
     visibility = ["//visibility:public"],
 )
 
+exports_files(
+    ["src/main/resources/tavern/http.schema.json"],
+    visibility = ["//vscode:__pkg__"],
+)
+
 ide_tests(
     name = "tests",
     srcs = glob(["src/test/kotlin/**/*.kt"]),

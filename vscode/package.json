@@ -1,0 +1,94 @@
+{
+  "name": "tavern",
+  "displayName": "Tavern",
+  "description": "Support for Tavern API tests",
+  "version": "0.0.0-dev",
+  "publisher": "taverntesting",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/taverntesting/tavern-pycharm.git"
+  },
+  "engines": {
+    "vscode": "^1.91.0"
+  },
+  "categories": [
+    "Testing"
+  ],
+  "extensionDependencies": [
+    "ms-python.python",
+    "redhat.vscode-yaml"
+  ],
+  "contributes": {
+    "yamlValidation": [
+      {
+        "fileMatch": [
+          "*.tavern.yaml",
+          "*.tavern.yml"
+        ],
+        "url": "./tavern.schema.json"
+      }
+    ],
+    "grammars": [
+      {
+        "scopeName": "tavern.blocks.injection",
+        "path": "./syntaxes/blocks.tmLanguage.json",
+        "injectTo": [
+          "source.yaml"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.python": "python",
+          "meta.embedded.inline.python": "python"
+        }
+      },
+      {
+        "scopeName": "tavern.stages.injection",
+        "path": "./syntaxes/stages.tmLanguage.json",
+        "injectTo": [
+          "source.yaml"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.python": "python",
+          "meta.embedded.inline.python": "python"
+        }
+      }
+    ],
+    "configurationDefaults": {
+      "python.testing.autoTestDiscoverOnSavePattern": "**/*.{py,tavern.yaml,tavern.yml}",
+      "yaml.customTags": [
+        "!include_raw",
+        "!uuid",
+        "!anything",
+        "!anynumber",
+        "!anyint",
+        "!anyfloat",
+        "!anystr",
+        "!anybool",
+        "!anylist",
+        "!anydict",
+        "!re_match",
+        "!re_fullmatch",
+        "!re_search",
+        "!int",
+        "!float",
+        "!bool",
+        "!raw",
+        "!approx",
+        "!force_original_structure",
+        "!force_original_structure mapping",
+        "!force_original_structure sequence",
+        "!force_format_include"
+      ]
+    }
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1",
+    "tm-grammars": "1.32.22",
+    "vscode-languageserver-textdocument": "^1.0.12",
+    "vscode-oniguruma": "2.0.1",
+    "vscode-textmate": "9.4.1",
+    "yaml-language-server": "2.0.0"
+  }
+}

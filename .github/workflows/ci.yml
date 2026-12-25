@@ -45,5 +45,5 @@ jobs:
       - name: Run tests
         run: bazel test --config=ci //...
 
-      - name: Build the plugin
-        run: bazel build --config=ci //:tavern
+      - name: Build the plugins
+        run: bazel build --config=ci //:tavern //vscode:tavern_vsix
